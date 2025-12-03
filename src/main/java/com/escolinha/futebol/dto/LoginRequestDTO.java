@@ -2,7 +2,13 @@ package com.escolinha.futebol.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
+@Data               // Gera Getters, Setters, toString, equals, etc.
+@AllArgsConstructor // Gera o construtor com argumentos: new LoginRequestDTO(email, senha) -> Resolve o erro do teste
+@NoArgsConstructor  // Gera o construtor vazio -> Necessário para o Spring criar o objeto a partir do JSON
 public class LoginRequestDTO {
 
     @NotBlank(message = "O email é obrigatório.")
@@ -11,11 +17,4 @@ public class LoginRequestDTO {
 
     @NotBlank(message = "A senha é obrigatória.")
     private String senha;
-
-    // getters e setters
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
-
-    public String getSenha() { return senha; }
-    public void setSenha(String senha) { this.senha = senha; }
 }
