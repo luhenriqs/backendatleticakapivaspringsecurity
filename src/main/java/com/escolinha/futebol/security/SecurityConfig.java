@@ -31,10 +31,15 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable())
                 .cors(cors -> {})
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/login").permitAll()          // login público
-                        .requestMatchers("/api/funcionarios").permitAll()    // cadastro público
-                        .requestMatchers("/api/funcionarios/**").authenticated() // resto protegido
-                        .anyRequest().permitAll()
+                        // Permissões do Swagger (OpenAPI) - IMPORTANTE
+                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+
+                        // Rotas de Autenticação
+                        .requestMatchers("/auth/login").permitAll()
+                        .requestMatchers("/api/funcionarios").permitAll()
+
+                        // Todas as outras requerem autenticação
+                        .anyRequest().authenticated()
                 )
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
