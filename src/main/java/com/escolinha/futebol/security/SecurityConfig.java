@@ -31,8 +31,9 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable())
                 .cors(cors -> {})
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/login").permitAll()
-                        .requestMatchers("/funcionarios/**").authenticated()
+                        .requestMatchers("/auth/login").permitAll()          // login público
+                        .requestMatchers("/api/funcionarios").permitAll()    // cadastro público
+                        .requestMatchers("/api/funcionarios/**").authenticated() // resto protegido
                         .anyRequest().permitAll()
                 )
                 .sessionManagement(session ->

@@ -40,6 +40,9 @@ public class FuncionarioService {
         f.setDataNascimento(dto.getDataNascimento());
         f.setSenha(passwordEncoder.encode(dto.getSenha()));
 
+        // ⚠️ Definir role padrão
+        f.setRole("FUNCIONARIO");
+
         Funcionario salvo = repo.save(f);
         return toResponseDTO(salvo);
     }
