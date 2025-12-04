@@ -89,7 +89,8 @@ public class MatriculaService {
             return matriculaRepository.findByTurmaId(turmaId);
         }
 
-        return matriculaRepository.findAll();
+        return matriculaRepository.buscarMatriculasDeAlunosAtivos();
+
     }
 
     // 🔥 NOVA FUNÇÃO — usada no painel do aluno

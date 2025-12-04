@@ -55,7 +55,7 @@ public class AlunoService {
 
     @Transactional(readOnly = true)
     public List<Aluno> listarTodos() {
-        return alunoRepository.findAll();
+        return alunoRepository.findByAtivoTrue();
     }
 
     @Transactional(readOnly = true)

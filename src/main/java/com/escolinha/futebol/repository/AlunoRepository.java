@@ -4,6 +4,8 @@ import com.escolinha.futebol.model.Aluno;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
+import java.util.List;
+
 
 import java.util.Optional;
 
@@ -11,6 +13,8 @@ import java.util.Optional;
 public interface AlunoRepository extends JpaRepository<Aluno, Long> {
 
     Optional<Aluno> findByCpfResponsavel(String cpfResponsavel);
+
+    List<Aluno> findByAtivoTrue(); //
 
     @Query(value = """
         SELECT a.codigo_aluno
